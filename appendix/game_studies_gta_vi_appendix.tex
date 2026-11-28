@@ -1,0 +1,426 @@
+% LuaLaTeX
+\documentclass[]{scrartcl}
+
+\usepackage[british]{babel}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[style = german, german = guillemets]{csquotes}
+\usepackage{fontspec}
+\usepackage{graphicx}
+   \graphicspath{{./figures/}}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage[breakable]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+   \urlstyle{rm}
+
+\deffootnote[1em]{1em}{1em}{\textsuperscript{\thefootnotemark}}
+
+
+% Keep emoji sequences intact
+\directlua{
+   luatexbase.add_to_callback("luaotfload.patch_font", function(tfmdata)
+      if tfmdata and tfmdata.characters
+         and not string.find(tfmdata.name or "", "Emoji") then
+         tfmdata.characters[0x200D] = nil
+      end
+   end, "snap.dropzwj")
+   luatexbase.add_to_callback("process_input_buffer", function(line)
+      return (string.gsub(line, utf8.char(0xFE0F), ""))
+   end, "snap.stripvs16")
+}
+
+
+% Fall back to emoji and math fonts for missing glyphs
+\directlua{luaotfload.add_fallback("snapfallback", {
+   "NotoColorEmoji:mode=harf;",
+   "LatinModernMath-Regular:mode=harf;"
+})}
+\setmainfont{Latin Modern Roman}[RawFeature={fallback=snapfallback}]
+\setsansfont{Latin Modern Sans}[RawFeature={fallback=snapfallback}]
+
+
+% Define Snapmatic environment
+\definecolor{snapmeta}{gray}{0.42}
+\newcounter{snapcomment}
+\newlength\snapindent
+   \setlength\snapindent{2.4em}
+
+\begingroup\catcode`\^^M = \active%
+\gdef\snapobeylines{\catcode`\^^M = \active\let^^M\snapeol}%
+\gdef\snapeol{\par\futurelet\snapnext\snapeolcheck}%
+\gdef\snapeolcheck{\ifx\snapnext\snapeol\vspace{0.6\baselineskip}\fi}%
+\endgroup
+
+\NewDocumentEnvironment{snappost}{m m}{%
+   \setcounter{snapcomment}{0}%
+   \catcode`\_ = 12 \catcode`\# = 12 \catcode`\& = 12 \catcode`\% = 12
+   \catcode`\$ = 12 \catcode`\~ = 12 \catcode`\^ = 12
+   \snapobeylines
+   \begin{tcolorbox}[breakable,
+                     colback      = white,
+                     colframe     = black!25,
+                     colbacktitle = black!5,
+                     coltitle     = black,
+                     boxrule      = 0.5pt,
+                     arc          = 2mm,
+                     left         = 3mm,
+                     right        = 3mm,
+                     top          = 2mm,
+                     bottom       = 2mm,
+                     after skip   = \bigskipamount,
+                     title        = {\textbf{\sffamily @\detokenize{#1}}\hfill{\sffamily\color{snapmeta}\detokenize{#1}-#2}},
+                     before upper = {\parindent = 0pt\raggedright},
+                     before lower = {\parindent = 0pt\raggedright\small}
+                     ]%
+   }{%
+   \par
+   \end{tcolorbox}%
+}
+
+\NewDocumentCommand\snapstats{m m}{%
+   \par\smallskip
+   {\small\sffamily\color{snapmeta}%
+      \IfBlankF{#1}{#1 likes}%
+      \IfBlankF{#1}{\IfBlankF{#2}{ · }}%
+      \IfBlankF{#2}{#2 comments}\par}}
+
+\newcommand\snapcomments{\tcblower}
+
+\NewDocumentCommand\snapcomment{m m}{%
+   \par
+   \stepcounter{snapcomment}%
+   \begingroup
+   \leftskip = \snapindent
+   \noindent\llap{\makebox[\snapindent][l]{%
+      \scriptsize\sffamily\color{snapmeta}C\arabic{snapcomment}}}%
+   \textbf{\sffamily @#1}\par\nobreak
+   #2\par
+   \endgroup
+   \smallskip}
+
+
+%%%%%%%%%%%%
+% APPENDIX %
+%%%%%%%%%%%%
+\begin{document}
+\appendix
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC %
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Selected Snapmatic Posts}\label{sec:app_snapmatic}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - ANNA MAGLIANO (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{ANNA_MAGLIANO}{1}
+Infamous orb observer and
+researcher Gunnar Hwankoff sat
+down with me yesterday for an
+exclusive FOILED interview. We spoke
+at length about the existence of
+psychic discharge (colloquially known
+as ghost jizz) in paranormal
+photography and discussed ways of
+distinguishing regular human
+emissions from that of ghosts. Whilst
+many in the cryptid space have falsely
+attributed orbs as evidence of
+extraterrestrial activity, Hwankoff's
+work (pictured) convincingly suggests
+that these orbic energy stains are
+actually ghostly emissions whilst
+ignoring what is actually visible to the
+naked eye. #ghosts
+#paranormalphotography #orbs
+
+\snapstats{801}{5}
+
+\snapcomments
+\snapcomment{GiGitheamputee}{lookin to psychically commune w
+the baddie on the right.. medium
+recommendations?}
+\snapcomment{cashbandit}{I'm against Big Orb as much as
+the next person, but I don't see
+any orbs in this photo?? It's just
+old lol}
+\snapcomment{valleygirI77}{Gunnar Hwankoff is a fraud and a
+pervert !!}
+\snapcomment{legitnonscammodel099}{😲😲}
+\snapcomment{GrampsDorkston}{Can't wait to read this interview,
+Hwankoff is a hero of mine! He's
+one of the few people who's not
+afraid to speak about the very
+real phenomena of spectral
+masturbation}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - LADY OF MOTHER EARTH (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{Lady_of_Mother_Earth}{1}
+I've gained a lot of new followers after
+the gem festival incident, so I thought
+I would re-introduce myself. Mother
+Earth has not yet revealed my true
+name to me, but the government calls
+me \enquote{Carol.} I am a vessel for her
+energy and live to strengthen my
+bond with her through chanting
+sessions, grounding rituals, nude
+sunlight therapy, and eliminating all
+evil 6G energy with our spiritual
+strength and high vibrations. Yes, I
+still use my phone to post my journey
+here on Snapmatic, but I am able to
+do that due to my special grounded
+phone case that is infused with
+copper and quartz. It cost $1,200 but
+that is a small price to pay to have an
+outlet to spread my life, my journey,
+and my teachings to those with
+enough openness to receive it. I hope
+you enjoy my page and together we
+can transform our lives and defeat
+our evil government.
+
+\snapstats{1K}{4}
+
+\snapcomments
+\snapcomment{ThatBOYgrayson_}{lady you are nuts lolll}
+\snapcomment{PeaceBlarise}{You are loved. You are pure.
+Never forget this.}
+\snapcomment{Nature_al_Vegan}{I was at the gem festival and at
+first I was a little alarmed with the
+screaming, but once I realized it
+was a chanting session, I
+understood right away. I BELIEVE
+you that you felt 6G evil dark
+energy from that tourist.
+Everyone is overreacting. Can we
+PLEASE schedule a nude sunlight
+therapy session soon??}
+\snapcomment{FlowerPower_67}{You are such a true warrior for all
+things peace and love. Don't
+worry about the gem festival
+incident! Anyone judging you is
+putting negative energy out into
+the world.}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - LADY OF MOTHER EARTH (2) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{Lady_of_Mother_Earth}{2}
+Nothing aligns my energy like a good
+chanting session. The louder the
+better! I prefer to do them in groups
+(Star Fury organizes AMAZING group
+chants), but sometimes, when I'm
+feeling particularly unaligned and
+vulnerable to 6G, I go and chant solo!
+Just SCREAM my intentions out into
+the world. The ocean waves amplify it
+and create a barrier of protection. But
+only if you chant in the correct key. If
+you do not have a good ear for this
+kind of thing PLEASE BE CAREFUL!
+
+\snapstats{1K}{4}
+
+\snapcomments
+\snapcomment{Nature_al_Vegan}{🙏🙏🙏}
+\snapcomment{RufusMaximus_XPM}{Oh shit, I gotta get a tuner or
+whatever to make sure I'm
+chanting in the right key. I'm kinda
+just going \enquote{ohm} or whatever, is
+that wrong? Help me out}
+\snapcomment{FlowerPower_67}{I chanted in the wrong key once
+and my mom fell off a ladder
+because of it. She says it's
+because I startled her with my
+\enquote{yelling} but I know the truth.
+You're right, it IS dangerous. We
+have to be careful out there}
+\snapcomment{jeniremi}{I'm obsessed with Star Fury. The
+most powerful chanter l've ever
+chanted with 💀}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - NO FLUSH ARMY (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{NO_FLUSH_ARMY}{1}
+DATA HARVESTING has always
+existed.. but NOT on this scale!!!!
+
+ANDREW NODE has expedited the
+process with complex harvesting
+technologies. Whilst everyone is
+distracted, WARPED, he is USING
+YOUR SHIT to create clones.. worker
+bees for his empire of turds!! they
+WILL replace you. they WILL never
+disagree with NODE!!!
+
+BE AWARE!! DO NOT FLUSH!! #truth
+#noflushers #andrewnode
+
+\textcolor{gray}{Image Text: CONFIRMED ANDREW
+NODE FACT 2
+POOP DNA IS NOT KILLED IN
+FLUSHING AND CAN BE USED FOR
+CLONING}
+
+\snapstats{5K}{6}
+
+\snapcomments
+\snapcomment{Liblivia}{💔}
+\snapcomment{Jovani_art}{My wife mistook me for my clone!!
+I found them making love 🙁}
+\snapcomment{MingleMindy22}{Where is the evidence?}
+\snapcomment{PennGrate64}{NO to clone replacements!!!!!}
+\snapcomment{aamy.adventure}{What to do if not flush?}
+\snapcomment{jon_louis}{Exactly}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - PATRIOT TRUTH TELLER (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{Patriot_Truth_Teller_1776}{1}
+Now I know what you're thinking. This
+image must be fake government
+propaganda because Patriot Truth
+Teller would never drive an electric
+car. Well... here we are! I still
+vehemently believe all OTHER electric
+car companies steal electricity from
+hard working conservative households
+in order to charge vehicles for whiny
+liberal bitches, but Coil is different!
+Their CEO is a badass! He's so funny,
+always dunking on the libs online, plus
+he fully believes global warming is
+bogus, just like me! Coil CEO =
+bonafide truth teller in my book.
+#truth #truthteller #supportthisCEO
+#coil #opentocollab
+
+\snapstats{95}{3}
+
+\snapcomments
+\snapcomment{fobgobblin}{Wow. Just... wow}
+\snapcomment{GarylsHere!}{COIL FOR THE WIN #WINNING
+#COIL}
+\snapcomment{TishaDennis75}{You're truly a moron 👍}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - REALEONIDA (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{REALEONIDA}{1}
+MEDIA often points to this video of
+the JSR assassination as PROOF of
+Cuba's involvement. Look beyond.
+Extraterrestrials have been involved in
+global affairs since the dawn of
+civilization. Pyramids.
+Communications. Warfare. Russo's
+unwillingness to cooperate with the
+global dissemination of alien
+technology resulted in his execution,
+not by Cuba, but by the grays. This
+video is a performance. The truth is in
+the things you cannot see.
+
+#RealLeonida #fact #conspiracy
+
+\snapstats{271}{7}
+
+\snapcomments
+\snapcomment{GanymedeGil}{woah! long-time fan of this page
+but please think about what you
+post! don't bring my people into
+this 💔}
+\snapcomment{linda_62_I}{We were fooled. The media, our
+first line of defense, our promise
+of \enquote*{truth,} lied to us 🙁}
+\snapcomment{HassanLang362}{WHAT ELSE ARE THEY HIDING!??}
+\snapcomment{LeAnne_Franklin_love}{It's cute how people are just
+finding this out now. I was learning
+about this stuff since I was in
+diapers and even in my tiny baby
+mind, I knew it was real...}
+\snapcomment{HighKai}{😲}
+\snapcomment{Daddy_Russo_Fan}{BLOCKED}
+\snapcomment{franklin.p.stern}{We know who did it 😅}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - REALEONIDA (2) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{REALEONIDA}{2}
+Cattle mutilations are happening
+nightly across Leonida by
+extraterrestrials searching for milk.
+With none being produced by their
+own lifeforms, they need to take it
+from us.
+
+What happens when the cattle have
+been sucked dry? That's when they
+turn to humans.
+
+#RealLeonida #Fact #conspiracy
+
+\snapstats{298}{6}
+
+\snapcomments
+\snapcomment{feet4u}{People believe ts 💔}
+\snapcomment{ZORGLARIAN084}{🤣🤣🤣}
+\snapcomment{johnnyray}{Truth}
+\snapcomment{Lato_taila}{😲}
+\snapcomment{GanymedeGil}{milk?? it's a bit more complex
+than that 🤣🤣}
+\snapcomment{@ShermanHells9238}{sucked dry by an alien you say?
+interesting.}
+\end{snappost}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX – SNAPMATIC - VISITLEONIDA (1) %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{snappost}{VisitLeonidaOfficial}{1}
+\textbf{Sponsored} On the hunt for Mister
+Mangrove? Extend your search to
+Thorpe Adventures, located in the
+cryptid hotbed of Pelican Valley, and
+book an airboat tour today!
+
+#ThorpeAdventures #airboattour
+#VisitLeonida
+
+\snapstats{25K}{5}
+
+\snapcomments
+\snapcomment{kingpepe43}{🔥🔥}
+\snapcomment{LaniNani}{Underwhelming 🙁}
+\snapcomment{FlowerPower_67}{he is out there waiting for me! 😍
+😍😍}
+\snapcomment{elchicken}{SCAM! you will only see bushes
+and not the fun kind}
+\snapcomment{SkunkApe_is_real}{Mister Mangrove updates and
+REAL footage on my page}
+\end{snappost}
+
+
+\end{document}
